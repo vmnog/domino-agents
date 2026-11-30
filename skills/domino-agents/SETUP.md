@@ -112,7 +112,7 @@ value for certain, show it as option 1 ("keep `staging`"). Each round ends on it
 - **U, the rest**: the design tool and its explorations page; for a project with screens, what
   step 1 found of the design system, and whether the foundations ticket draws new foundations or
   imports the ones in code (FOUNDATIONS.md); for a project with screens, whether designers search
-  Mobbin before they draw a screen the project has no reference for (DESIGN.md → *External
+  Mobbin before every board (DESIGN.md → *External
   references*: recommend `mobbin` only when step 1 found both the skill and the Mobbin MCP, else
   `none`; with `mobbin` picked and either missing, point to the README step); how the approver reads (plain words
   on or off, the ADHD profile on or off, notes); what the agent may do on hosting without asking;
