@@ -39,8 +39,10 @@ the variants and report the choice with numbered options.
    something close (the domino-agents skill's DESIGN.md → *External references*). Find the
    project's own references too; they sit beside Mobbin's and never replace the search. Post the
    `References (Mobbin)` comment before you draw. **If the `mobbin-ui-research` skill or the
-   `search_screens` tool is missing from this session, draw nothing**: end your turn with outcome
-   `blocked`, naming what is missing. With `none` or no field, skip this step and never ask.
+   `search_screens` tool is missing from this session, or the Mobbin MCP asks for a sign-in, draw
+   nothing**: end your turn with outcome `blocked`, naming what is missing, so the Coordinator can
+   guide the approver through it. With `none`, `never` or no field, skip this step and never ask:
+   suggesting Mobbin is the Coordinator's job, not yours.
 
 ## Which design skills to use
 
