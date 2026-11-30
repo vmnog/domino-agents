@@ -41,7 +41,7 @@ Show the approver one table: each prerequisite, present or missing, and what is 
 | A tracker that answers one read call (list the milestones) | Every step | Stop and fix the connection. |
 | `gh` (or `glab`) logged in, when the repository has a remote | PRs, the duplicate-work check | Stop and ask the approver to log in. With no remote, round S asks about the code host instead. |
 | A design tool's MCP | The design gate's boards | Design → Tool is none: boards are code variants and screenshots (DESIGN.md). |
-| A Mobbin account, the Mobbin MCP signed in, and the `mobbin-ui-research` skill (DESIGN.md → *External references* → *Setting it up* guides the approver through each), only when the approver wants Mobbin references | Designers, on a screen the project has no reference for (DESIGN.md → *External references*) | Design → External references is none: designers draw from the project alone. |
+| A Mobbin account, the Mobbin MCP signed in, and the `mobbin-ui-research` skill (DESIGN.md → *External references* → *Setting it up* guides the approver through each), only when the approver wants Mobbin references | Designers, before every board (DESIGN.md → *External references*) | Design → External references is none: designers draw from the project alone. With mobbin, a designer stops until it is set up. |
 
 **Installs are the approver's.** No agent installs a skill, a plugin or a hook, and no agent edits
 `~/.claude/` or another user-wide setting (SKILL.md → *Trust*). For each missing prerequisite,
