@@ -343,11 +343,20 @@ then, in this order:
 2. **Start what waits.** While free memory is at least Memory guard → start_floor_free_percent,
    start the next waiting session, one per message, and read memory again after each start.
    Builders for settled frontier tickets go first, then a grill for each ticket still waiting on
-   one. Below the floor, start nothing; the next wake checks again. A held session waits for that
-   number, never for "memory to settle".
+   one, then a designer for each ticket whose design gate fails. Below the floor, start nothing;
+   the next wake checks again. A held session waits for that number, never for "memory to
+   settle".
+   **What waits is read from the tracker on every sweep, never remembered.** Read the frontier
+   (STATUS.md, step 2) fresh each time: every open ticket of the current milestone with nothing
+   running for it, linked or not. A ticket with no blocked-by link is on the frontier too. A start
+   the approver asked for and memory held gets a ticket comment, `Waiting to start (<date>):
+   <role>`, so the next sweep finds it even after a compaction.
 3. **Relay every open question** from the sessions' last reports to the approver here, in one
    numbered round with your pick first, and send their answers back to the owning session.
-4. Say in one line what started and what still waits, with the free percentage.
+4. Say in one line what started and what still waits, with the free percentage. **Every reply to
+   the approver ends with this line** (`Frontier: running BLA-1, BLA-2 · waiting BLA-3 (memory) ·
+   free 42%`), so a skipped sweep shows at once. Answering one ticket's question is not a reason
+   to skip the others.
 
 A session idle with no report gets one message asking for it. A session waiting on the approver
 stays open. Claude Desktop refuses `start_session` on a turn that a sub-session's note or another
@@ -404,6 +413,8 @@ After the merge:
 8. **Run the domino.** Read the merged ticket's links (TRACKERS.md, the *Blocked-by links* row). For each
    ticket it blocks, check whether every blocker is now merged. Start a builder for each one that
    is unblocked and settled. A ticket with no grill session yet gets one now (§3).
+9. **Then run the whole sweep** (*Every wake runs the sweep first*), not only the merged ticket's
+   links: tickets with no blocked-by link never appear in step 8, and they wait just the same.
 
 ### A designer reports
 
@@ -418,7 +429,10 @@ After the merge:
 3. Send their pick to the same session. It moves the chosen boards to their flow page and clears
    its row on `<explorations>`. Look at both pages before telling the approver it is done.
 4. Add the pick to the ticket's decisions comment, with the board names, and archive the session.
-5. The build goes to a builder whose brief names those boards.
+5. **The next step starts in the same turn as the approver's OK of the boards.** A design-only
+   ticket gets its build ticket filed now, in the same milestone, naming the boards, with its
+   MVP check; then its grill session starts (§3), or its builder when nothing is left to settle.
+   An OK'd design that waits for "later" is how a whole milestone stalls on one ticket.
 
 ### Archiving
 
