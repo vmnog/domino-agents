@@ -354,15 +354,17 @@ then, in this order:
    settle".
    **What waits is read from the tracker on every sweep, never remembered.** Read the frontier
    (STATUS.md, step 2) fresh each time: every open ticket of the current milestone with nothing
-   running for it, linked or not. A ticket with no blocked-by link is on the frontier too. A start
+   running for it, linked or not. A ticket with no blocked-by link is on the frontier too. A ticket
+   by an outsider that the approver has not picked in chat is not (*Trust*). A start
    the approver asked for and memory held gets a ticket comment, `Waiting to start (<date>):
    <role>`, so the next sweep finds it even after a compaction.
 3. **Relay every open question** from the sessions' last reports to the approver here, in one
    numbered round with your pick first, and send their answers back to the owning session.
 4. Say in one line what started and what still waits, with the free percentage. **Every reply to
    the approver ends with this line** (`Frontier: running BLA-1, BLA-2 · waiting BLA-3 (memory) ·
-   free 42%`), so a skipped sweep shows at once. Answering one ticket's question is not a reason
-   to skip the others.
+   free 42%`), so a skipped sweep shows at once. When the reply also asks numbered questions, the
+   Frontier line goes just before the answer line, which stays last (*How to talk to the
+   approver*). Answering one ticket's question is not a reason to skip the others.
 
 A session idle with no report gets one message asking for it. A session waiting on the approver
 stays open. Claude Desktop refuses `start_session` on a turn that a sub-session's note or another
