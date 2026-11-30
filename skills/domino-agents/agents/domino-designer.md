@@ -34,12 +34,13 @@ the variants and report the choice with numbered options.
 4. When the project keeps agent memory or notes, open the design entries.
 5. Read the screen's current code, so the exploration starts from what ships, not from an old
    board. Older boards lag the code: when one has drifted, fix the source board in the same pass.
-6. **Design → External references says `mobbin`?** Look for a reference in the project first (a
-   screen in the code, a board, the old app, the brief's references), as the domino-agents skill's
-   DESIGN.md → *External references* says. Clearly new: search Mobbin before the first board and
-   post the references comment. Clearly covered: skip. Not sure: ask the approver whether to
-   search, with numbered options, and end your turn with outcome `question` before drawing. With
-   `none` or no field, skip this step and never ask.
+6. **Design → External references says `mobbin`?** Search Mobbin before your first board, on
+   every exploration, new screen, new state or changed screen, even when the project has
+   something close (the domino-agents skill's DESIGN.md → *External references*). Find the
+   project's own references too; they sit beside Mobbin's and never replace the search. Post the
+   `References (Mobbin)` comment before you draw. **If the `mobbin-ui-research` skill or the
+   `search_screens` tool is missing from this session, draw nothing**: end your turn with outcome
+   `blocked`, naming what is missing. With `none` or no field, skip this step and never ask.
 
 ## Which design skills to use
 
@@ -57,8 +58,8 @@ were missing.
   `better-accessibility`.
 - Motion: `transitions-dev` first, then `design-engineering`.
 - A whole-screen check before you report: `better-interface`.
-- References for a screen the project has none for: `mobbin-ui-research`, only when Design →
-  External references says `mobbin` (step 6 above).
+- References before every board: `mobbin-ui-research`, whenever Design → External references
+  says `mobbin` (step 6 above).
 - Components come only from Design → Components from.
 
 Without these skills, work from the project's own design rules and say so in the report.

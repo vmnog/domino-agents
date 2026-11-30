@@ -408,7 +408,10 @@ After the merge:
 ### A designer reports
 
 1. **Check the boards** against DESIGN.md → *Exploring*: its own row, a note under each option,
-   nothing running out of a frame.
+   nothing running out of a frame. With Design → External references `mobbin`, check the ticket
+   has its `References (Mobbin)` comment and each option's note names its reference. A report
+   without them, or one that says Mobbin was skipped, goes back to the designer before the
+   approver sees a board (DESIGN.md → *External references*).
 2. Hand the approver the choice: the link to the page, the row label, each board's exact name left
    to right, the PNGs (`SendUserFile`), and the decision as numbered options. "The boards are on
    page 33" makes them hunt across a large canvas and guess what is being asked.
