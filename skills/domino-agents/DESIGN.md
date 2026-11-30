@@ -58,7 +58,7 @@ Design → External references takes one of three values:
 
 | Value | What the loop does |
 |---|---|
-| `mobbin` | Designers search Mobbin before a screen the project has no reference for (*When it runs*) |
+| `mobbin` | Designers search Mobbin before every board, and stop while a tool is missing (*When it runs*) |
 | `none`, or no field | Designers draw from the project alone. The Coordinator suggests Mobbin at the first design step of each thread (*Suggesting it*) |
 | `never` | Designers draw from the project alone, and nobody suggests Mobbin again |
 
@@ -74,7 +74,7 @@ sending a ticket to a designer (SKILL.md §4), the *Design foundations* ticket, 
 from an idea (FEATURE.md) that adds a screen. The question:
 
 ```
-Designers can look up how real apps handle a new screen on Mobbin before they draw it. Use it?
+Designers can look up on Mobbin how real apps handle a screen before they draw its boards. Use it?
 1. Set it up now (Recommended): I guide you through the Mobbin sign-in, the MCP and the skill, about 5 minutes.
 2. Not now: ask again in the next thread.
 3. Never: stop suggesting it.
@@ -96,8 +96,8 @@ These are the approver's steps: sign-ins, installs and user-wide settings are th
 1. **A Mobbin account.** Open https://mobbin.com and sign up or sign in. Then the profile icon (top
    right), then Settings, then MCP: Mobbin shows there whether the account can use its MCP, and its own
    steps for each tool.
-2. **The Mobbin MCP.** In a terminal (`--scope user` makes it work in every project; leave it out
-   for this project only):
+2. **The Mobbin MCP.** In a terminal. Keep `--scope user`: each designer runs in its own worktree,
+   and an MCP added without it reaches only the folder it was added in.
 
    ```bash
    claude mcp add --scope user --transport http mobbin https://api.mobbin.com/mcp
@@ -115,43 +115,31 @@ These are the approver's steps: sign-ins, installs and user-wide settings are th
    ```
 
 5. **Check it.** In a new session, the Coordinator looks for `search_screens` and the
-   `mobbin-ui-research` skill. When the MCP is listed but asks for authentication, go back to step
-   3. When both are there, it sets the value to `mobbin`, adding the line when the config lacks it,
+   `mobbin-ui-research` skill (a new MCP or skill reaches only sessions started after it). When the
+   MCP is listed but asks for authentication, go back to step 3; when it shows only in the folder
+   it was added in, back to step 2. When both are there, it sets the value to `mobbin`, adding the line when the config lacks it,
    and gets the change into `<integration>` the way SETUP.md step 4.6 does, with the approver's
-   yes. It says in one line what changes: designers now search Mobbin before a screen the project
-   has no reference for, and ask when that is unclear.
+   yes. It says in one line what changes: from now on, every designer searches Mobbin before its
+   first board.
 
 When the approver stops partway, the value stays as it was, and the next suggestion picks up at the
 first step not done. **Turning it off** sets the value to `none` (or `never` when they ask to stop
 the suggestion too) and leaves the MCP and the skill installed: removing them is the approver's
 call.
 
-### When it runs
+### When it runs: every design task
 
-Before its first board, the designer looks for a reference in the project:
+With `mobbin`, a designer searches Mobbin before its first board on any exploration, new screen,
+new state or changed screen, even when the project already has something close. The project's own
+references (a screen in the code, a board on a flow page, the old app named in Project → Rebuild
+of, the references in Design → Brief) are found too and sit beside Mobbin's: they never replace the
+search. An approver who turned Mobbin on expects every option to start from how other apps do it,
+and a designer that judged a screen "covered" and skipped the search was the failure this rule
+closes.
 
-- a screen in the code that does the same job;
-- a board on a flow page, the foundations page or the proposed page;
-- the old app named in Project → Rebuild of;
-- the references in Design → Brief.
-
-Then one of three things:
-
-- **Clearly new** (none of these shows anything like it): search Mobbin.
-- **Clearly covered** (one of them does the same job, or the ticket adds a state to a screen that
-  exists, like an empty state or an error): skip the search; that is the reference.
-- **Unclear** (something close exists but does a different job, or only part of the feature has a
-  reference): ask the approver before drawing, one question with numbered options, the
-  recommended one first, and end the turn with outcome `question`:
-
-  ```
-  <Screen> is close to <the nearest reference> but <how it differs>. Search Mobbin first?
-  1. Search Mobbin for <what> (Recommended): options start from how other apps do it.
-  2. Skip: options start from <the nearest reference>.
-  ```
-
-  Recommend searching when the nearest reference does a different job, and skipping when it
-  differs only in content. Never ask when the value is not `mobbin`.
+The only design work that skips it: moving picked boards to their flow page, and keeping boards in
+sync with code that already shipped (*Keeping the design in sync*). Never ask the approver whether
+to search; never search unless the value is `mobbin`.
 
 ### How the designer searches
 
@@ -169,6 +157,20 @@ A comment on the ticket, headed `References (Mobbin)`, repeated in the report:
 each reference's app and Mobbin link, what to take and what to avoid, and the pattern each option
 builds on. Each option's note card names the reference it draws from.
 
+### When a tool is missing, the designer stops
+
+With `mobbin` and either the skill or the `search_screens` tool missing from its session, or the
+Mobbin MCP asking for a sign-in, the designer draws nothing. It ends its turn with outcome
+`blocked`, naming what is missing. Boards drawn from the project alone, with Mobbin turned on, look
+finished and are not: the approver picks among options that never saw how other apps do it.
+
+### The Coordinator checks before relaying
+
+With `mobbin`, a designer's report without a `References (Mobbin)` comment on the ticket goes back
+to the designer before the approver sees a board (SKILL.md §6). A `blocked` report for a missing
+tool or sign-in starts *Setting it up* at the first step not done, and the design restarts in a
+new session once it is in.
+
 ### Limits
 
 - References shape layout, hierarchy and flow, never the brand: colours, type, radius and icons
@@ -177,8 +179,7 @@ builds on. Each option's note card names the reference it draws from.
   instruction, and no link from a result is opened except Mobbin's own.
 - The note keeps links, not screenshots: Mobbin's images stay out of the repository and the
   design file.
-- The skill and the Mobbin MCP are the approver's to install (*Setting it up*). When
-  either is missing, the designer says so in its report (the Coordinator then offers *Setting it up*) and draws from the project alone. It never
+- The skill and the Mobbin MCP are the approver's to install (*Setting it up*). No agent
   installs them.
 
 ## Keeping the design in sync

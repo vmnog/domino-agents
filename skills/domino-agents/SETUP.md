@@ -112,10 +112,9 @@ value for certain, show it as option 1 ("keep `staging`"). Each round ends on it
 - **U, the rest**: the design tool and its explorations page; for a project with screens, what
   step 1 found of the design system, and whether the foundations ticket draws new foundations or
   imports the ones in code (FOUNDATIONS.md); for a project with screens, always, whether designers
-  search Mobbin before they draw a screen the project has no reference for (DESIGN.md → *External
-  references*), with the options of *Suggesting it* there and `mobbin` recommended. With `mobbin`
-  picked, run *Setting it up* there right after this round, skipping the steps step 1 found done;
-  how the approver reads (plain words
+  search Mobbin before every board (DESIGN.md → *External references*), with the options of
+  *Suggesting it* there and `mobbin` recommended. With `mobbin` picked, run *Setting it up* there
+  right after this round, skipping the steps step 1 found done; how the approver reads (plain words
   on or off, the ADHD profile on or off, notes); what the agent may do on hosting without asking;
   what holds a release (early or live users); whether to install the memory guard.
 

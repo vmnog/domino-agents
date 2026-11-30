@@ -196,10 +196,10 @@ API prices. A day of five tickets in parallel costs several times that. The opti
    also ship as Claude Code plugins: install each set one way only, or it is listed twice.
 
    **Optional: Mobbin references.** With this on, a designer searches
-   [Mobbin](https://mobbin.com) for real apps' screens and flows before it draws a screen or
-   feature your project has no reference for yet: nothing in the code, the design file, the old app
-   or the brief shows it. When it is not sure whether a screen counts as new, it asks you first.
-   Options still use only your own foundations; the references shape layout and flow.
+   [Mobbin](https://mobbin.com) for real apps' screens and flows before every board it draws,
+   even when your project has something close. If the skill or the MCP is missing, it draws
+   nothing and the Coordinator guides you through what is missing. Options still use only your
+   own foundations; the references shape layout and flow.
 
    You don't need to set it up now. The Coordinator offers it at the first run, after an update,
    and at the first design step of each thread until you say yes or "never". When you say yes, it
@@ -212,6 +212,9 @@ API prices. A day of five tickets in parallel costs several times that. The opti
       ```bash
       claude mcp add --scope user --transport http mobbin https://api.mobbin.com/mcp
       ```
+
+      `--scope user` matters: each designer runs in its own worktree, and an MCP added without it
+      reaches only the folder you ran the command in.
 
    3. Restart Claude Code, type `/mcp` in its chat box, pick `mobbin`, and sign in in the browser.
    4. Read [ddruids/mobbin-skill](https://github.com/ddruids/mobbin-skill) (`mobbin-ui-research`),
@@ -427,7 +430,7 @@ block.
 | `/to-tickets`, `/wait-what` | You type them: cut a feature into tickets; ask for a re-pitch | The Coordinator cuts tickets itself; ask "say it simpler" |
 | The design skills (`better-ui`, `better-layout`, `transitions-dev`…) and a `prototype` skill | Designers, and builders on visible changes | Designers work from your project's own design rules |
 | A design MCP (Paper, Figma, Pencil) | Designers, the design gate | Boards are code variants and screenshots |
-| `mobbin-ui-research` and the Mobbin MCP (optional, turned on in the config) | Designers, before a screen the project has no reference for | Designers draw from your project alone |
+| `mobbin-ui-research` and the Mobbin MCP (optional, turned on in the config) | Designers, before every board | Off: designers draw from your project alone. On and missing: designers stop and ask you to install it |
 
 ## Words you'll see
 
