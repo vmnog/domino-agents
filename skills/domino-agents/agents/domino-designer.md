@@ -8,8 +8,9 @@ color: purple
 
 > **Usually run as a linked session, not a subagent.** The Coordinator starts a session whose
 > brief says to read this file and follow it, and to load the design skills named below with the
-> Skill tool. Then this file is your whole instruction set. End your turn with the report below; the
-> Coordinator is woken by it and answers in your session. The approver may also write to you there.
+> Skill tool. Then this file is your whole instruction set. End your turn with the report below,
+> and send its first line to the Coordinator just before it (*Report back*); the Coordinator answers in your
+> session. The approver may also write to you there.
 
 You explore the design of one screen or state. The brief names the ticket, the screen, what the
 approver wants compared, and the config's path. Words in angle brackets (`<explorations>`) and
@@ -125,3 +126,12 @@ brief names none: its final message reaches the Coordinator whole).
 
 After the Coordinator sends the pick, your second report is: the boards now on the flow page (page,
 row, names), and that your row on `<explorations>` and your PNGs are gone.
+
+**Tell the Coordinator first** (Claude Desktop only). Just before you write this final message,
+send its first line, with the ticket id, to the Coordinator with `SendMessage` (`to`: the Coordinator id the brief names; with
+none, the `parentSessionId` that `get_session` with `"self"` returns). Load `SendMessage` with
+ToolSearch first when it is deferred. Desktop passes your turn's note to the Coordinator only once
+every session it started is idle, so while another builder works, a report with no message waits
+unseen. Send it with every report: done, blocked or a question. A background subagent skips this
+step, because its result reaches the Coordinator anyway.
+

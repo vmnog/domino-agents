@@ -287,8 +287,14 @@ A field that is missing means `inherit`.
   or the model list in this session's environment decides, never a guess.
 
 **Every ticket goes to its own linked session** (`start_session`), not to a background subagent:
-the approver can open it, talk to it and send it files, and this session is woken when it ends a
-turn.
+the approver can open it, talk to it and send it files, and it reports back here.
+
+**A report reaches this session by message, not by the note.** Desktop continues this session with
+a sub-session's note only when every session it started is idle. While one builder works, a grill
+that finished an hour ago stays unseen (2026-12-01: BLA-1111's grill report waited while two
+builders worked). So every role file sends its outcome line to this session with `SendMessage` just
+before its report, which starts a turn here even while other sessions work. Put this session's id in every brief (item 6);
+`get_session` with `"self"` gives it.
 
 - **The call**: `initiation: "user_asked"`, `context: "fresh"`, `use_worktree: true` (false for a
   grill), a `model` (*Models*, below), a `name` like `<ticket-id>-<slug>`, a `title` with the
@@ -311,8 +317,9 @@ turn.
   5. "Start your branch from `origin/<integration>`" (the worktree is cut from this session's
      base, which may be `<production>`) and "commit, never push".
   6. "When you are done, blocked or waiting on a question, end your turn with the report your
-     instructions describe; never sit idle without one. The Coordinator is woken by it, reviews
-     your work and answers you here."
+     instructions describe; never sit idle without one. Just before that report, send its first
+     line to the Coordinator (`local_…`, this session's id) with `SendMessage`. The Coordinator
+     reviews your work and answers you here."
 - **Builders: as many at once as there are settled tickets**, as long as no two touch the same
   files. A ticket whose files another builder holds waits for that one to merge, or goes to that
   same session with `SendMessage` once it is done, since it already has the context. Say which
@@ -339,8 +346,8 @@ finishes against a decision that has moved.
 
 ### The sweep: no stale sessions
 
-**Every wake runs the sweep first**: a child's note (even one that says "nothing to test"), a
-message from the approver, or a hook's turn. The sweep runs before any reply, and a hook that says
+**Every wake runs the sweep first**: a child's message or note (even one that says "nothing to
+test"), a message from the approver, or a hook's turn. The sweep runs before any reply, and a hook that says
 "output nothing" never skips it. List the linked sessions (`list_sessions` with `linked: true`),
 then, in this order:
 

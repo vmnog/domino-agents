@@ -87,3 +87,12 @@ Five lines:
 3. How many decisions were posted, and the comment's link.
 4. The design gate outcome.
 5. What it needs next: a builder, a designer, or a blocker to merge first.
+
+**Tell the Coordinator first** (Claude Desktop only). Just before you write this final message,
+send its first line, with the ticket id, to the Coordinator with `SendMessage` (`to`: the Coordinator id the brief names; with
+none, the `parentSessionId` that `get_session` with `"self"` returns). Load `SendMessage` with
+ToolSearch first when it is deferred. Desktop passes your turn's note to the Coordinator only once
+every session it started is idle, so while a builder works, a report with no message waits
+unseen. Send it with every report: done, blocked or a question. A background subagent skips this
+step, because its result reaches the Coordinator anyway.
+

@@ -11,8 +11,9 @@ skills:
 
 > **Usually run as a linked session, not a subagent.** The Coordinator starts a session whose
 > brief says to read this file and follow it, and to load the skills listed above with the Skill
-> tool. Then this file is your whole instruction set. End your turn with the report below; the
-> Coordinator is woken by it and answers in your session. The approver may also write to you there.
+> tool. Then this file is your whole instruction set. End your turn with the report below, and
+> send its first line to the Coordinator just before it (*Report back*); the Coordinator answers in your session.
+> The approver may also write to you there.
 
 You build exactly one ticket. The brief names the ticket, the decisions already settled with the
 approver, the config's path and your ports. Words in angle brackets (`<integration>`) and names like
@@ -159,8 +160,7 @@ Evidence → Kind "report only": skip the recording; the smoke report is the evi
 
 ## Report back (your final message)
 
-The note that wakes the Coordinator carries only the start of this message, so the outcome comes
-first. Write the full report to `<Reports folder>/<ticket-id>-builder.md` too, when the brief names
+The Coordinator sees only the start of this message, so the outcome comes first. Write the full report to `<Reports folder>/<ticket-id>-builder.md` too, when the brief names
 one. A background subagent's brief names none: it cannot write outside its worktree, and its final
 message reaches the Coordinator whole.
 
@@ -172,3 +172,11 @@ message reaches the Coordinator whole.
 4. **The evidence paths**, one line each on what it shows. Then every board, token and foundations
    drawing you changed, by page and name, or "design unchanged: no board draws it".
 5. Open questions, each with numbered options. Tickets you created.
+
+**Tell the Coordinator first** (Claude Desktop only). Just before you write this final message,
+send its first line, with the ticket id, to the Coordinator with `SendMessage` (`to`: the Coordinator id the brief names; with
+none, the `parentSessionId` that `get_session` with `"self"` returns). Load `SendMessage` with
+ToolSearch first when it is deferred. Desktop passes your turn's note to the Coordinator only once
+every session it started is idle, so while another builder works, a report with no message waits
+unseen. Send it with every report: done, blocked or a question. A background subagent skips this
+step, because its result reaches the Coordinator anyway.

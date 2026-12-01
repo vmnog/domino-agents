@@ -14,7 +14,7 @@ changes.
 | Start a builder or designer | `start_session`, `use_worktree: true` | The Agent tool with the role as `subagent_type` (`domino-agents:domino-builder` as a plugin), run in the background; `isolation: worktree` in the role file gives it a worktree. Installed without the plugin (the skills CLI, or copied files): a `general-purpose` subagent with `isolation: worktree`, whose brief starts by reading the role file | The approver opens a worktree and a new chat there (below) |
 | Pick a session's model (SKILL.md → *Models*) | `model` on `start_session`, as an exact id | `model` on the Agent tool, as the family word (`opus`, `sonnet`, `haiku`, `fable`); it overrides `model: inherit` in the role file | The approver picks the model in each new chat |
 | Start a grill | `start_session`, `use_worktree: false` | The Coordinator grills here, following GRILL.md | The Coordinator grills here |
-| A session reports | Its turn ends and this session wakes with the report's first lines; the full report is in Reports folder | The subagent's result arrives as a notification, and it is the full report: a subagent isolated in its worktree cannot write to Reports folder | It writes its report into Reports folder; the approver says "reported" |
+| A session reports | It sends its outcome line here with `SendMessage`, which wakes this session even while other sessions work, then ends its turn with the report; the full report is in Reports folder | The subagent's result arrives as a notification, and it is the full report: a subagent isolated in its worktree cannot write to Reports folder | It writes its report into Reports folder; the approver says "reported" |
 | The sweep's list | `list_sessions` with `linked: true` | The background tasks still running, plus `git worktree list` | The files in Reports folder, plus `git worktree list` |
 | Answer a session | `SendMessage` to its `local_…` id | `SendMessage` to the subagent's id (it resumes with its context) | The approver pastes the answer into that chat |
 | Show the evidence | `SendUserFile` from the worktree | The file paths | The file paths |
@@ -25,6 +25,11 @@ changes.
 - The first message a linked session gets is its brief; its last message is its report. Only the
   first lines of the report reach the Coordinator, so the role files put the outcome first and
   write the full report into Reports folder.
+- Desktop continues the Coordinator with a linked session's note only when **every** session it
+  started is idle. While one builder works, every other report waits. So each session also sends
+  its outcome line to the Coordinator with `SendMessage`. A message starts a turn on an idle
+  session and reaches a busy one at its next tool call. A turn that a message started still cannot
+  call `start_session` (next bullet).
 - Desktop refuses `start_session` on a turn that a sub-session's note or another automated event
   started. Propose those starts as `own_initiative` cards, and start them on the approver's next
   own message.
